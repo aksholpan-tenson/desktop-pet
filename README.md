@@ -1,7 +1,50 @@
-# Tauri + Vanilla
+# desktop-pet 🐱
 
-This template should help get you started developing with Tauri in vanilla HTML, CSS and Javascript.
+Котик на рабочем столе, который наводит порядок в файлах.
 
-## Recommended IDE Setup
+## Что он делает
+- Следит за **Рабочим столом** и **Загрузками** и раскладывает файлы по папкам в `Documents\PetSorted`
+  (Documents, Images, Archives, Installers, Video, Music, Code, Fonts, Torrents, Other).
+- **Пустые файлы** (0 байт) → `Empty`, **пустые папки** → `Empty folders`. Они ждут 10 минут:
+  новый «New Text Document.txt» котик не утащит, пока ты его переименовываешь.
+- **Точные копии** уже разложенных файлов → `Duplicates` вместо `file (1).png`.
+- **Файлы не в своей папке** внутри PetSorted (например, .jpg в Documents или файл прямо в корне) перекладывает на место.
+- Не трогает ярлыки, .bat/.ps1, скрытые и системные файлы, недокачанные загрузки и файлы, открытые в других программах.
+- Убирает всё **за один проход** и показывает короткий итог: `Разложил: 📄3 🖼️2 🫙1`.
 
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+## Управление
+| Действие | Что происходит |
+|---|---|
+| Двойной клик | убраться прямо сейчас |
+| Правый клик | отменить последнюю уборку целиком (вернувшиеся файлы котик больше не трогает) |
+| Средний клик | открыть PetSorted в Проводнике |
+| Перетаскивание | передвинуть котика |
+| Кнопка `≡` (при наведении) | открыть меню: описание проекта, функции, управление, настройки и кнопки «Убраться», «Отменить», «Открыть PetSorted» |
+
+Котик нарисован тем же пиксельным спрайтом, что и на сайте-портфолио (`src/sprites.js`).
+В меню разделы переключаются стрелками ↑ ↓ или клавишами 1–4, Esc закрывает окно.
+
+## Настройки
+`%APPDATA%\com.tente.desktop-pet\settings.json` (создаётся при первом запуске, после правки перезапусти):
+
+| Ключ | По умолчанию | Смысл |
+|---|---|---|
+| `watch_dirs` | Desktop, Downloads | где убираться |
+| `sorted_root` | Documents\PetSorted | куда раскладывать |
+| `sort_unknown` | `true` | незнакомые расширения → Other |
+| `tidy_sorted` | `true` | исправлять файлы не на своём месте в PetSorted |
+| `detect_duplicates` | `true` | копии → Duplicates |
+| `move_empty_dirs` | `true` | пустые папки → Empty folders |
+| `min_age_secs` | `10` | не трогать слишком свежие файлы |
+| `empty_min_age_secs` | `600` | сколько ждать с пустыми файлами и папками |
+| `dry_run` | `false` | только показывать, ничего не двигать |
+| `ignore` | `[]` | имена или расширения-исключения, напр. `["todo.txt", "pdf"]` |
+
+Журнал перемещений: `journal.json`, список «не трогать»: `keep.json` (там же).
+
+## Запуск
+```
+npm install
+npm run tauri dev
+```
+Тесты логики сортировки: `cd src-tauri && cargo test`.

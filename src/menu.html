@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Desktop Pet — меню</title>
+    <link rel="stylesheet" href="menu.css" />
+    <script type="module" src="menu.js" defer></script>
+  </head>
+  <body>
+    <div class="window">
+      <header class="titlebar" data-tauri-drag-region>
+        <span class="title-icon" id="title-cat"></span>
+        <span class="title-text" data-tauri-drag-region>Desktop Pet — меню</span>
+        <button class="control control-close" id="close" title="Закрыть (Esc)">×</button>
+      </header>
+
+      <div class="layout">
+        <nav class="nav" aria-label="Разделы меню">
+          <button class="nav-item active" data-section="about"><span class="key">1</span>О проекте</button>
+          <button class="nav-item" data-section="features"><span class="key">2</span>Функции</button>
+          <button class="nav-item" data-section="controls"><span class="key">3</span>Управление</button>
+          <button class="nav-item" data-section="settings"><span class="key">4</span>Настройки</button>
+          <p class="nav-hint">↑ ↓ или 1–4 — разделы<br />Esc — закрыть</p>
+        </nav>
+
+        <main class="content">
+          <!-- О проекте -->
+          <section id="about" class="section active">
+            <div class="scene">
+              <span class="cloud cloud-1"></span>
+              <span class="cloud cloud-2"></span>
+              <span class="hill"></span>
+              <div class="scene-cat" id="scene-cat"></div>
+            </div>
+            <h1>Desktop Pet</h1>
+            <p>
+              Пиксельный котик, который живёт внизу экрана и наводит порядок в файлах.
+              Он следит за <b>Рабочим столом</b> и <b>Загрузками</b>, а всё, что там
+              скопилось, раскладывает по папкам в <code>Documents\PetSorted</code>.
+            </p>
+            <p>
+              Пока делать нечего, котик гуляет, прыгает, когда его гладят мышкой, и засыпает,
+              если про него надолго забыть. Когда находит беспорядок, показывает каждый файл,
+              который уносит, и в конце коротко отчитывается.
+            </p>
+            <p class="muted">Сделано на Tauri 2: Rust раскладывает файлы, JavaScript рисует котика.</p>
+          </section>
+
+          <!-- Функции -->
+          <section id="features" class="section">
+            <h2>Функции</h2>
+            <ul class="cards">
+              <li><b>Сортировка по типу</b>Документы, картинки, архивы, установщики, видео, музыка, код, шрифты, торренты. Незнакомые расширения уходят в Other.</li>
+              <li><b>Дубликаты</b>Точная копия уже разложенного файла попадает в Duplicates, а не превращается в «file (1).png».</li>
+              <li><b>Пустые файлы и папки</b>Уходят в Empty и Empty folders, но только через 10 минут, чтобы успеть их переименовать.</li>
+              <li><b>Порядок внутри PetSorted</b>Если .jpg лежит в Documents, котик переложит его в Images.</li>
+              <li><b>Отмена</b>Последнюю уборку можно вернуть целиком. Возвращённые файлы котик больше не трогает.</li>
+              <li><b>Безопасность</b>Не трогает ярлыки, скрипты, скрытые и системные файлы, недокачанные загрузки и файлы, открытые в других программах.</li>
+            </ul>
+            <div class="legend" id="legend"></div>
+          </section>
+
+          <!-- Управление -->
+          <section id="controls" class="section">
+            <h2>Управление котиком</h2>
+            <table>
+              <tr><td><kbd>Двойной клик</kbd></td><td>убраться прямо сейчас</td></tr>
+              <tr><td><kbd>Правый клик</kbd></td><td>отменить последнюю уборку</td></tr>
+              <tr><td><kbd>Средний клик</kbd></td><td>открыть PetSorted в Проводнике</td></tr>
+              <tr><td><kbd>Перетаскивание</kbd></td><td>передвинуть котика</td></tr>
+              <tr><td><kbd>Наведение</kbd></td><td>котик радуется, появляется кнопка <kbd>≡</kbd></td></tr>
+              <tr><td><kbd>≡</kbd></td><td>открыть это меню</td></tr>
+            </table>
+            <h3>Состояния</h3>
+            <p class="muted">
+              Гуляет и сидит, пока всё чисто. Трясётся, когда работает. Прыгает от радости после уборки.
+              Засыпает (<span class="accent">z z</span>), если мышь не подходила к нему почти 2 минуты.
+            </p>
+          </section>
+
+          <!-- Настройки -->
+          <section id="settings" class="section">
+            <h2>Настройки</h2>
+            <p>
+              Файл <code>%APPDATA%\com.tente.desktop-pet\settings.json</code> создаётся при первом запуске.
+              После правки перезапусти котика.
+            </p>
+            <table>
+              <tr><td><code>watch_dirs</code></td><td>где убираться (Desktop, Downloads)</td></tr>
+              <tr><td><code>sorted_root</code></td><td>куда раскладывать (Documents\PetSorted)</td></tr>
+              <tr><td><code>dry_run</code></td><td>только показывать, ничего не двигать</td></tr>
+              <tr><td><code>ignore</code></td><td>исключения, напр. <code>["todo.txt", "pdf"]</code></td></tr>
+              <tr><td><code>detect_duplicates</code></td><td>копии в Duplicates</td></tr>
+              <tr><td><code>min_age_secs</code></td><td>не трогать слишком свежие файлы (10 с)</td></tr>
+            </table>
+            <p class="muted">Журнал перемещений: <code>journal.json</code>, список «не трогать»: <code>keep.json</code> (там же).</p>
+          </section>
+        </main>
+      </div>
+
+      <footer class="actions">
+        <button class="btn" data-action="tidy">Убраться сейчас</button>
+        <button class="btn" data-action="undo">Отменить уборку</button>
+        <button class="btn" data-action="open">Открыть PetSorted</button>
+        <span class="status" id="status" role="status"></span>
+      </footer>
+    </div>
+  </body>
+</html>
